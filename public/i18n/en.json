@@ -39,37 +39,20 @@
   "about": {
     "title": "About me",
     "story": {
-      "p1": "I'm 20 years old and I'm from Medellín. Computers have been with me for many years, and over time that curiosity became the path I want to follow.",
+      "p1": "I'm a software developer from Medellín, focused on backend and cloud. I'm 20 and I currently lead development of a compliance and audit SaaS platform at Next Audit & Consulting.",
       "path": {
         "title": "How I started",
-        "text": "I started in web development with a pretty simple curiosity: I wanted to understand how the things I saw on the internet were built. My first contact with computing was studying a Systems Technician program at SENA. The more I learned, the more I wanted to understand what was behind it all: how systems connect and what happens to information. That curiosity led me to take my first steps as a backend developer."
+        "text": "My first contact with programming was the Systems Technician program at SENA. I wanted to understand what was behind the websites I used: how systems connect and what happens to information. That curiosity led me to backend."
       },
       "data": {
         "title": "Discovering data",
-        "textBefore": "Later on, during my training at ",
+        "textBefore": "At ",
         "link": "Riwi",
-        "textAfter": ", a technology training center, I discovered the world of data. I became interested in how information is organized and how it can be used to better understand a problem."
-      }
-    },
-    "journey": {
-      "title": "My journey",
-      "steps": {
-        "web": {
-          "title": "Web development",
-          "detail": "Interfaces · Angular"
-        },
-        "backend": {
-          "title": "Backend",
-          "detail": "APIs · Node · Nest"
-        },
-        "data": {
-          "title": "Data",
-          "detail": "SQL · Python · BI"
-        },
-        "cloud": {
-          "title": "Cloud / Infrastructure",
-          "detail": "Linux · CI/CD · OVH · Cloudflare"
-        }
+        "textAfter": ", a technology training center, I'm following the Data Analysis track: data modeling, ETL, SQL and Python applied to business problems."
+      },
+      "now": {
+        "title": "Today",
+        "text": "I joined Next Audit as an intern and since December 2026 I have been Technical Lead. I guide the team's technical decisions and keep coding end to end, from Angular screens to deployment."
       }
     },
     "facts": {
@@ -78,17 +61,17 @@
         "label": "Location",
         "value": "Medellín, Colombia"
       },
-      "studying": {
-        "label": "Studying",
-        "value": "Data Analysis · Riwi"
+      "role": {
+        "label": "Current role",
+        "value": "Technical Lead · Next Audit"
       },
       "focus": {
         "label": "Focus",
-        "value": "Web development and data"
+        "value": "Backend and cloud"
       },
-      "learning": {
-        "label": "How I learn",
-        "value": "Self-taught"
+      "studying": {
+        "label": "Studying",
+        "value": "Data Analysis · Riwi"
       }
     },
     "skills": {
@@ -111,7 +94,7 @@
           "description": "Deployment, monitoring and infrastructure management."
         }
       },
-      "intro": "These are the technologies and tools I build, learn and create solutions with. Always evolving."
+      "intro": "The technologies I use at work and in my projects."
     },
     "education": {
       "title": "Education",
@@ -119,7 +102,7 @@
         "period": "In progress",
         "title": "Advanced Data Analysis track",
         "place": "Riwi",
-        "description": "Besides the technical side, I'm strengthening soft skills, emotional management and English."
+        "description": "Data modeling, ETL, SQL and Python, along with English and soft skills."
       }
     },
     "toc": {
@@ -131,7 +114,33 @@
     },
     "experience": {
       "title": "Experience",
-      "empty": "My professional experience will be added here."
+      "empty": "My professional experience will be added here.",
+      "stackLabel": "Technologies used",
+      "items": {
+        "nextAuditLead": {
+          "period": "Dec 2026 – present",
+          "role": "Technical Lead · Full Stack Developer",
+          "place": "Next Audit & Consulting · Remote",
+          "description": "I lead the development team of the multi-tenant compliance and audit SaaS platform, while still writing code.",
+          "highlights": {
+            "architecture": "I guide technical decisions and keep the architecture consistent, following Clean Architecture.",
+            "features": "I build features end to end with Angular, NestJS, Prisma and PostgreSQL.",
+            "infra": "I manage infrastructure and deployments with Docker, OVH and GitHub Actions."
+          }
+        },
+        "nextAuditIntern": {
+          "period": "Jul 2026 – Dec 2026",
+          "role": "Full Stack & Cloud Developer (internship)",
+          "place": "Next Audit & Consulting · Remote",
+          "description": "I joined to help build the platform from an early stage.",
+          "highlights": {
+            "auth": "Sign-in for multiple user roles with httpOnly cookies and two-factor authentication.",
+            "ui": "Angular screens, backed by NestJS and PostgreSQL, that make concepts like risks and controls clear.",
+            "deploy": "Dockerized services on an OVH server, with Nginx Proxy Manager and automated deployments via GitHub Actions.",
+            "storage": "Evidence storage on an S3-compatible service, with separate environments and limited access."
+          }
+        }
+      }
     }
   },
   "projects": {},

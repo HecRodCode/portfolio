@@ -37,18 +37,13 @@ export class About {
   protected readonly storyBlocks = [
     { key: 'path', icon: 'user' },
     { key: 'data', icon: 'bar-chart' },
-  ] as const;
-  protected readonly journey = [
-    { key: 'web', icon: 'laptop' },
-    { key: 'backend', icon: 'server' },
-    { key: 'data', icon: 'database' },
-    { key: 'cloud', icon: 'cloud' },
+    { key: 'now', icon: 'server' },
   ] as const;
   protected readonly facts = [
     { key: 'location', icon: 'map-pin' },
+    { key: 'role', icon: 'laptop' },
+    { key: 'focus', icon: 'cloud' },
     { key: 'studying', icon: 'graduation-cap' },
-    { key: 'focus', icon: 'laptop' },
-    { key: 'learning', icon: 'sprout' },
   ] as const;
 
   constructor() {

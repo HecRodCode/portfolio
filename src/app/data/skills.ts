@@ -40,6 +40,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     items: [
       { name: 'Node.js', logo: 'nodejs' },
       { name: 'NestJS', logo: 'nestjs' },
+      { name: 'Prisma', icon: 'database' },
       { name: 'Python', logo: 'python' },
       { name: 'FastAPI', logo: 'fastapi' },
     ],
@@ -64,6 +65,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { name: 'AWS', logo: 'aws', logoDark: 'aws-dark' },
       { name: 'Docker', logo: 'docker' },
       { name: 'Nginx', logo: 'nginx' },
+      { name: 'OVH', icon: 'cloud' },
       { name: 'Git', logo: 'git' },
       { name: 'GitHub Actions', logo: 'githubactions' },
       { name: 'Cloudflare', logo: 'cloudflare' },

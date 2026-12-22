@@ -1,6 +1,6 @@
 <div class="container toc-layout">
   <div>
-    <section id="story" class="slide split anchor-target" aria-labelledby="about-title">
+    <section id="story" class="section split anchor-target" aria-labelledby="about-title">
       <div class="stack stack-lg">
         <header class="section-header">
           <h1 id="about-title" class="heading-1">{{ 'about.title' | transloco }}</h1>
@@ -50,28 +50,9 @@
           }
         </dl>
       </aside>
-
-      <section class="journey" aria-labelledby="journey-title">
-        <h2 id="journey-title" class="journey-title">{{ 'about.journey.title' | transloco }}</h2>
-        <ol class="journey-steps list-plain">
-          @for (step of journey; track step.key) {
-            <li class="journey-step">
-              <span class="journey-icon" aria-hidden="true"><app-icon [name]="step.icon" /></span>
-              <div class="journey-text">
-                <h3 class="journey-step-title">
-                  {{ 'about.journey.steps.' + step.key + '.title' | transloco }}
-                </h3>
-                <p class="journey-step-detail">
-                  {{ 'about.journey.steps.' + step.key + '.detail' | transloco }}
-                </p>
-              </div>
-            </li>
-          }
-        </ol>
-      </section>
     </section>
 
-    <section id="experience" class="slide stack anchor-target" aria-labelledby="experience-title">
+    <section id="experience" class="section stack anchor-target" aria-labelledby="experience-title">
       <h2 id="experience-title" class="heading-3">{{ 'about.experience.title' | transloco }}</h2>
       @if (experience.length) {
         <ol class="timeline list-plain">
@@ -89,6 +70,21 @@
               <p class="text-muted">
                 {{ 'about.experience.items.' + item.key + '.description' | transloco }}
               </p>
+              <ul class="timeline-points">
+                @for (point of item.highlights; track point) {
+                  <li>
+                    {{ 'about.experience.items.' + item.key + '.highlights.' + point | transloco }}
+                  </li>
+                }
+              </ul>
+              <ul
+                class="cluster cluster-sm list-plain timeline-stack"
+                [attr.aria-label]="'about.experience.stackLabel' | transloco"
+              >
+                @for (tech of item.stack; track tech) {
+                  <li class="tag">{{ tech }}</li>
+                }
+              </ul>
             </li>
           }
         </ol>
@@ -97,7 +93,7 @@
       }
     </section>
 
-    <section id="stack" class="slide stack stack-lg anchor-target" aria-labelledby="skills-title">
+    <section id="stack" class="section stack stack-lg anchor-target" aria-labelledby="skills-title">
       <header class="section-header">
         <h2 id="skills-title" class="heading-3">{{ 'about.skills.title' | transloco }}</h2>
         <p class="text-muted">{{ 'about.skills.intro' | transloco }}</p>
@@ -152,7 +148,7 @@
       </ol>
     </section>
 
-    <section id="education" class="slide stack anchor-target" aria-labelledby="education-title">
+    <section id="education" class="section stack anchor-target" aria-labelledby="education-title">
       <h2 id="education-title" class="heading-3">{{ 'about.education.title' | transloco }}</h2>
       <ol class="timeline list-plain">
         <li class="timeline-item">
