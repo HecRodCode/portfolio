@@ -143,7 +143,43 @@
       }
     }
   },
-  "projects": {},
+  "projects": {
+    "title": "Proyectos",
+    "intro": "Proyectos personales con el código abierto para que los revises. Cada uno cuenta qué problema resuelve, qué hice y hasta dónde llega.",
+    "status": {
+      "done": "Terminado",
+      "wip": "En progreso"
+    },
+    "stackLabel": "Tecnologías usadas",
+    "viewDetail": "Ver detalle",
+    "back": "Todos los proyectos",
+    "links": {
+      "repo": "Ver código en GitHub",
+      "demo": "Ver demo"
+    },
+    "sections": {
+      "problem": "El problema",
+      "role": "Qué hice",
+      "highlights": "Lo más relevante",
+      "stack": "Stack",
+      "scope": "Alcance"
+    },
+    "items": {
+      "lakehouse": {
+        "title": "Lakehouse E2E en AWS",
+        "summary": "Un lakehouse de punta a punta en AWS que lleva 42 millones de eventos de e-commerce desde un CSV hasta un modelo en estrella listo para análisis.",
+        "problem": "El dataset público de REES46 trae los eventos de una tienda en línea sin identificador de evento, con duplicados exactos, precios en 0, sesiones nulas y casi un tercio de las categorías vacías. Antes de analizarlo había que decidir qué limpiar, qué conservar y cómo demostrar que no se perdían datos por el camino.",
+        "role": "Proyecto personal, de principio a fin: diseñé la arquitectura, escribí la infraestructura y los jobs de Spark, definí las reglas de limpieza y construí el modelo analítico.",
+        "highlights": {
+          "layers": "Capas Landing, Bronze, Silver y Gold con tablas Apache Iceberg en S3, catalogadas en AWS Glue.",
+          "rules": "Reglas de limpieza documentadas en un ADR: imputación de precios en 0, cuarentena de compras sin precio o sin sesión, y deduplicación por hash.",
+          "reconcile": "Conteos cuadrados entre capas: las 30.222 filas de diferencia entre Bronze y Silver se explican por 30.220 duplicados y 2 filas en cuarentena.",
+          "gold": "Modelo en estrella con dbt sobre Athena (fact_ventas, dim_producto, dim_fecha) con 19 pruebas en verde, e infraestructura como código con Terraform."
+        },
+        "scope": "Procesa octubre de 2019 (42,4 millones de eventos), uno de los siete meses del dataset. Spark corre en local y usa S3 y Glue en AWS; el cómputo en EC2 queda como siguiente paso."
+      }
+    }
+  },
   "contact": {},
   "cv": {
     "download": "Descargar CV"

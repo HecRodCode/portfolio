@@ -36,6 +36,8 @@ const ICONS = {
   server: ['M4 4h16v6H4z', 'M4 14h16v6H4z', 'M7.5 7h.01', 'M7.5 17h.01'],
   cloud: ['M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z'],
   'arrow-right': ['M5 12h14', 'M13 6l6 6-6 6'],
+  'arrow-left': ['M19 12H5', 'M11 6l-6 6 6 6'],
+  'arrow-up-right': ['M7 17L17 7', 'M8 7h9v9'],
   menu: ['M4 6h16M4 12h16M4 18h16'],
   close: ['M6 6l12 12M18 6L6 18'],
 } as const;

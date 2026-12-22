@@ -1,0 +1,74 @@
+@if (project(); as project) {
+  <article class="section container container-md stack stack-lg" aria-labelledby="project-title">
+    <a class="back-link" [routerLink]="['/', lang(), 'projects']">
+      <app-icon name="arrow-left" />
+      {{ 'projects.back' | transloco }}
+    </a>
+
+    <header class="stack">
+      <p class="project-meta">
+        <span>{{ project.year }}</span>
+        <span class="tag tag-primary">{{ 'projects.status.' + project.status | transloco }}</span>
+      </p>
+      <h1 id="project-title" class="heading-1">{{ base() + '.title' | transloco }}</h1>
+      <p class="lead">{{ base() + '.summary' | transloco }}</p>
+      @if (project.links.repo || project.links.demo) {
+        <div class="cluster">
+          @if (project.links.demo) {
+            <a class="btn btn-primary" appExternalLink [href]="project.links.demo">
+              {{ 'projects.links.demo' | transloco }}
+              <app-icon name="arrow-up-right" />
+              <span class="visually-hidden">{{ 'a11y.newTab' | transloco }}</span>
+            </a>
+          }
+          @if (project.links.repo) {
+            <a
+              [class]="project.links.demo ? 'btn btn-outline' : 'btn btn-primary'"
+              appExternalLink
+              [href]="project.links.repo"
+            >
+              {{ 'projects.links.repo' | transloco }}
+              <app-icon name="arrow-up-right" />
+              <span class="visually-hidden">{{ 'a11y.newTab' | transloco }}</span>
+            </a>
+          }
+        </div>
+      }
+    </header>
+
+    <section class="stack stack-sm" aria-labelledby="project-problem">
+      <h2 id="project-problem" class="heading-4">{{ 'projects.sections.problem' | transloco }}</h2>
+      <p>{{ base() + '.problem' | transloco }}</p>
+    </section>
+
+    <section class="stack stack-sm" aria-labelledby="project-role">
+      <h2 id="project-role" class="heading-4">{{ 'projects.sections.role' | transloco }}</h2>
+      <p>{{ base() + '.role' | transloco }}</p>
+    </section>
+
+    <section class="stack stack-sm" aria-labelledby="project-highlights">
+      <h2 id="project-highlights" class="heading-4">
+        {{ 'projects.sections.highlights' | transloco }}
+      </h2>
+      <ul class="list-bullets">
+        @for (point of project.highlights; track point) {
+          <li>{{ base() + '.highlights.' + point | transloco }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="stack stack-sm" aria-labelledby="project-stack">
+      <h2 id="project-stack" class="heading-4">{{ 'projects.sections.stack' | transloco }}</h2>
+      <ul class="cluster cluster-sm list-plain">
+        @for (tech of project.stack; track tech) {
+          <li class="tag">{{ tech }}</li>
+        }
+      </ul>
+    </section>
+
+    <aside class="card card-soft-2 stack stack-sm" aria-labelledby="project-scope">
+      <h2 id="project-scope" class="heading-4">{{ 'projects.sections.scope' | transloco }}</h2>
+      <p>{{ base() + '.scope' | transloco }}</p>
+    </aside>
+  </article>
+}

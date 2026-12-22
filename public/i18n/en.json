@@ -143,7 +143,43 @@
       }
     }
   },
-  "projects": {},
+  "projects": {
+    "title": "Projects",
+    "intro": "Personal projects with open source code for you to review. Each one explains the problem it solves, what I did and how far it goes.",
+    "status": {
+      "done": "Completed",
+      "wip": "In progress"
+    },
+    "stackLabel": "Technologies used",
+    "viewDetail": "View details",
+    "back": "All projects",
+    "links": {
+      "repo": "View code on GitHub",
+      "demo": "Live demo"
+    },
+    "sections": {
+      "problem": "The problem",
+      "role": "What I did",
+      "highlights": "Highlights",
+      "stack": "Stack",
+      "scope": "Scope"
+    },
+    "items": {
+      "lakehouse": {
+        "title": "End-to-end lakehouse on AWS",
+        "summary": "An end-to-end lakehouse on AWS that takes 42 million e-commerce events from a CSV file to an analysis-ready star schema.",
+        "problem": "The public REES46 dataset holds an online store's events with no event ID, exact duplicates, zero prices, null sessions and almost a third of the categories missing. Before analyzing it, I had to decide what to clean, what to keep and how to prove no data was lost along the way.",
+        "role": "Personal project, start to finish: I designed the architecture, wrote the infrastructure and the Spark jobs, defined the cleaning rules and built the analytical model.",
+        "highlights": {
+          "layers": "Landing, Bronze, Silver and Gold layers with Apache Iceberg tables on S3, cataloged in AWS Glue.",
+          "rules": "Cleaning rules documented in an ADR: imputing zero prices, quarantining purchases without a price or session, and hash-based deduplication.",
+          "reconcile": "Row counts reconciled across layers: the 30,222-row gap between Bronze and Silver is explained by 30,220 duplicates and 2 quarantined rows.",
+          "gold": "Star schema built with dbt on Athena (fact_ventas, dim_producto, dim_fecha) with all 19 tests passing, and infrastructure as code with Terraform."
+        },
+        "scope": "Processes October 2019 (42.4 million events), one of the dataset's seven months. Spark runs locally and uses S3 and Glue on AWS; EC2 compute is the next step."
+      }
+    }
+  },
   "contact": {},
   "cv": {
     "download": "Download CV"

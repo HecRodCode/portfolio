@@ -5,6 +5,9 @@ import { TranslocoService } from '@jsverse/transloco';
 import { take } from 'rxjs';
 import { SITE } from '../site.config';
 
+/** A route's `titleKey`: a fixed translation key, or one built from the route (e.g. from `:slug`). */
+export type PageTitleKey = string | ((route: ActivatedRouteSnapshot) => string);
+
 /** Sets a per-page, translated `<title>` ("About me · Name") from the `titleKey` in each route's data. */
 @Injectable({ providedIn: 'root' })
 export class PageTitleStrategy extends TitleStrategy {
@@ -30,7 +33,8 @@ export class PageTitleStrategy extends TitleStrategy {
       current;
       current = current.firstChild
     ) {
-      key = (current.data['titleKey'] as string | undefined) ?? key;
+      const titleKey = current.data['titleKey'] as PageTitleKey | undefined;
+      if (titleKey) key = typeof titleKey === 'function' ? titleKey(current) : titleKey;
     }
     return key;
   }
