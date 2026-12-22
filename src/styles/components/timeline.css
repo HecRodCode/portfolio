@@ -42,3 +42,21 @@
 .timeline-place {
   font-weight: var(--weight-medium);
 }
+
+/* Bulleted achievements under a role */
+.timeline-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+  color: var(--color-muted);
+}
+
+.timeline-points li::marker {
+  color: var(--color-primary);
+}
+
+.timeline-stack {
+  margin-top: var(--space-2);
+}
