@@ -180,7 +180,18 @@
       }
     }
   },
-  "contact": {},
+  "contact": {
+    "title": "Contact",
+    "intro": "Have an opening or a project in mind? Get in touch: I reply by email or on LinkedIn.",
+    "email": "Email",
+    "copy": "Copy",
+    "copied": "Email copied to the clipboard",
+    "copyFailed": "Couldn't copy; select the email to copy it",
+    "profiles": "Profiles",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "location": "Medellín, Colombia · UTC−5"
+  },
   "cv": {
     "download": "Download CV"
   },
@@ -195,9 +206,6 @@
       "slate-tangerine": "Slate and tangerine",
       "cobalt-mint": "Cobalt and mint"
     }
-  },
-  "placeholder": {
-    "soon": "This section is under construction."
   },
   "skip": "Skip to content",
   "a11y": {

@@ -180,7 +180,18 @@
       }
     }
   },
-  "contact": {},
+  "contact": {
+    "title": "Contacto",
+    "intro": "¿Tienes una vacante o un proyecto en mente? Escríbeme: respondo por email o por LinkedIn.",
+    "email": "Email",
+    "copy": "Copiar",
+    "copied": "Email copiado al portapapeles",
+    "copyFailed": "No se pudo copiar; selecciona el email para copiarlo",
+    "profiles": "Perfiles",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "location": "Medellín, Colombia · UTC−5"
+  },
   "cv": {
     "download": "Descargar CV"
   },
@@ -195,9 +206,6 @@
       "slate-tangerine": "Pizarra y mandarina",
       "cobalt-mint": "Cobalto y menta"
     }
-  },
-  "placeholder": {
-    "soon": "Esta sección está en construcción."
   },
   "skip": "Saltar al contenido",
   "a11y": {

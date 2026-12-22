@@ -1,0 +1,49 @@
+<section class="section container container-md stack stack-lg" aria-labelledby="contact-title">
+  <header class="section-header">
+    <h1 id="contact-title" class="heading-1">{{ 'contact.title' | transloco }}</h1>
+    <p class="lead">{{ 'contact.intro' | transloco }}</p>
+  </header>
+
+  <div class="card contact-email">
+    <span class="contact-icon" aria-hidden="true"><app-icon name="mail" /></span>
+    <div class="contact-text">
+      <span class="contact-label">{{ 'contact.email' | transloco }}</span>
+      <a class="contact-value link" [href]="'mailto:' + site.email">{{ site.email }}</a>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" (click)="copyEmail()">
+      <app-icon [name]="copyState() === 'copied' ? 'check' : 'copy'" />
+      {{ 'contact.copy' | transloco }}
+    </button>
+    <p class="visually-hidden" aria-live="polite">
+      @switch (copyState()) {
+        @case ('copied') {
+          {{ 'contact.copied' | transloco }}
+        }
+        @case ('failed') {
+          {{ 'contact.copyFailed' | transloco }}
+        }
+      }
+    </p>
+  </div>
+
+  <ul class="grid grid-2 list-plain" [attr.aria-label]="'contact.profiles' | transloco">
+    @for (profile of profiles; track profile.key) {
+      <li>
+        <a class="card card-interactive contact-link" appExternalLink [href]="profile.url">
+          <span class="contact-icon" aria-hidden="true"><app-icon [name]="profile.icon" /></span>
+          <span class="contact-text">
+            <span class="contact-label">{{ 'contact.' + profile.key | transloco }}</span>
+            <span class="contact-value">{{ profile.handle }}</span>
+          </span>
+          <app-icon name="arrow-up-right" />
+          <span class="visually-hidden">{{ 'a11y.newTab' | transloco }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p class="contact-location">
+    <app-icon name="map-pin" />
+    {{ 'contact.location' | transloco }}
+  </p>
+</section>
