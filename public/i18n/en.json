@@ -19,7 +19,11 @@
     "dark": "Dark"
   },
   "language": {
-    "toggle": "Change language"
+    "toggle": "Change language",
+    "names": {
+      "es": "Español",
+      "en": "English"
+    }
   },
   "home": {
     "greeting": "Hi, I'm",
@@ -32,7 +36,113 @@
     },
     "photoAlt": "Portrait of Héctor Ríos"
   },
-  "about": {},
+  "about": {
+    "title": "About me",
+    "story": {
+      "p1": "I'm a software developer from Medellín, focused on backend and cloud. I'm 20 and I currently lead development of a compliance and audit SaaS platform at Next Audit & Consulting.",
+      "path": {
+        "title": "How I started",
+        "text": "My first contact with programming was the Systems Technician program at SENA. I wanted to understand what was behind the websites I used: how systems connect and what happens to information. That curiosity led me to backend."
+      },
+      "data": {
+        "title": "Discovering data",
+        "textBefore": "At ",
+        "link": "Riwi",
+        "textAfter": ", a technology training center, I'm following the Data Analysis track: data modeling, ETL, SQL and Python applied to business problems."
+      },
+      "now": {
+        "title": "Today",
+        "text": "I joined Next Audit as an intern and since December 2026 I have been Technical Lead. I guide the team's technical decisions and keep coding end to end, from Angular screens to deployment."
+      }
+    },
+    "facts": {
+      "title": "At a glance",
+      "location": {
+        "label": "Location",
+        "value": "Medellín, Colombia"
+      },
+      "role": {
+        "label": "Current role",
+        "value": "Technical Lead · Next Audit"
+      },
+      "focus": {
+        "label": "Focus",
+        "value": "Backend and cloud"
+      },
+      "studying": {
+        "label": "Studying",
+        "value": "Data Analysis · Riwi"
+      }
+    },
+    "skills": {
+      "title": "Tech stack",
+      "groups": {
+        "web": {
+          "title": "Web development",
+          "description": "Modern, responsive interfaces."
+        },
+        "backend": {
+          "title": "Backend",
+          "description": "APIs, business logic and services."
+        },
+        "data": {
+          "title": "Data",
+          "description": "Analysis, visualization and data management."
+        },
+        "infra": {
+          "title": "Infrastructure & DevOps",
+          "description": "Deployment, monitoring and infrastructure management."
+        }
+      },
+      "intro": "The technologies I use at work and in my projects."
+    },
+    "education": {
+      "title": "Education",
+      "riwi": {
+        "period": "In progress",
+        "title": "Advanced Data Analysis track",
+        "place": "Riwi",
+        "description": "Data modeling, ETL, SQL and Python, along with English and soft skills."
+      }
+    },
+    "toc": {
+      "label": "On this page",
+      "story": "About me",
+      "experience": "Experience",
+      "stack": "Stack",
+      "education": "Education"
+    },
+    "experience": {
+      "title": "Experience",
+      "empty": "My professional experience will be added here.",
+      "stackLabel": "Technologies used",
+      "items": {
+        "nextAuditLead": {
+          "period": "Dec 2026 – present",
+          "role": "Technical Lead · Full Stack Developer",
+          "place": "Next Audit & Consulting · Remote",
+          "description": "I lead the development team of the multi-tenant compliance and audit SaaS platform, while still writing code.",
+          "highlights": {
+            "architecture": "I guide technical decisions and keep the architecture consistent, following Clean Architecture.",
+            "features": "I build features end to end with Angular, NestJS, Prisma and PostgreSQL.",
+            "infra": "I manage infrastructure and deployments with Docker, OVH and GitHub Actions."
+          }
+        },
+        "nextAuditIntern": {
+          "period": "Jul 2026 – Dec 2026",
+          "role": "Full Stack & Cloud Developer (internship)",
+          "place": "Next Audit & Consulting · Remote",
+          "description": "I joined to help build the platform from an early stage.",
+          "highlights": {
+            "auth": "Sign-in for multiple user roles with httpOnly cookies and two-factor authentication.",
+            "ui": "Angular screens, backed by NestJS and PostgreSQL, that make concepts like risks and controls clear.",
+            "deploy": "Dockerized services on an OVH server, with Nginx Proxy Manager and automated deployments via GitHub Actions.",
+            "storage": "Evidence storage on an S3-compatible service, with separate environments and limited access."
+          }
+        }
+      }
+    }
+  },
   "projects": {},
   "contact": {},
   "cv": {
@@ -53,5 +163,14 @@
   "placeholder": {
     "soon": "This section is under construction."
   },
-  "skip": "Skip to content"
+  "skip": "Skip to content",
+  "a11y": {
+    "newTab": "(opens in a new tab)"
+  },
+  "externalDialog": {
+    "title": "You're leaving this site",
+    "text": "{{host}} will open in a new tab. Do you want to continue?",
+    "cancel": "Stay here",
+    "confirm": "Continue"
+  }
 }

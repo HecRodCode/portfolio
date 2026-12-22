@@ -59,6 +59,12 @@ li::marker {
   color: var(--color-primary);
 }
 
+/* Lists used as layout (tag groups, timelines): no bullets, no indent */
+.list-plain {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
 blockquote {
   padding-inline-start: var(--space-4);
   border-inline-start: 3px solid var(--color-primary-fill);
@@ -124,6 +130,9 @@ hr {
   line-height: var(--leading-relaxed);
   color: var(--color-muted);
 }
+.lead-strong {
+  color: var(--color-text);
+}
 .text-muted {
   color: var(--color-muted);
 }
@@ -149,4 +158,11 @@ hr {
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+/* Short screens: a smaller page title leaves room for the content */
+@media (min-width: 64rem) and (max-height: 46rem) {
+  .heading-1 {
+    font-size: var(--text-3xl);
+  }
 }

@@ -1,0 +1,183 @@
+<div class="container toc-layout">
+  <div>
+    <section id="story" class="section split anchor-target" aria-labelledby="about-title">
+      <div class="stack stack-lg">
+        <header class="section-header">
+          <h1 id="about-title" class="heading-1">{{ 'about.title' | transloco }}</h1>
+        </header>
+
+        <div class="stack">
+          <p>{{ 'about.story.p1' | transloco }}</p>
+          @for (block of storyBlocks; track block.key) {
+            <section class="story-block">
+              <span class="story-block-icon" aria-hidden="true">
+                <app-icon [name]="block.icon" />
+              </span>
+              <h2 class="story-block-title">
+                {{ 'about.story.' + block.key + '.title' | transloco }}
+              </h2>
+              <p class="story-block-text">
+                @if (block.key === 'data') {
+                  {{ 'about.story.data.textBefore' | transloco
+                  }}<a class="link" appExternalLink [href]="riwiUrl"
+                    >{{ 'about.story.data.link' | transloco
+                    }}<span class="visually-hidden">{{ 'a11y.newTab' | transloco }}</span></a
+                  >{{ 'about.story.data.textAfter' | transloco }}
+                } @else {
+                  {{ 'about.story.' + block.key + '.text' | transloco }}
+                }
+              </p>
+            </section>
+          }
+        </div>
+      </div>
+
+      <aside class="card facts-card" [attr.aria-label]="'about.facts.title' | transloco">
+        <h2 class="facts-banner">{{ 'about.facts.title' | transloco }}</h2>
+        <dl class="facts">
+          @for (fact of facts; track fact.key) {
+            <div class="facts-row">
+              <span class="facts-icon" aria-hidden="true"><app-icon [name]="fact.icon" /></span>
+              <div class="facts-text">
+                <dt class="facts-label">
+                  {{ 'about.facts.' + fact.key + '.label' | transloco }}
+                </dt>
+                <dd class="facts-value">
+                  {{ 'about.facts.' + fact.key + '.value' | transloco }}
+                </dd>
+              </div>
+            </div>
+          }
+        </dl>
+      </aside>
+    </section>
+
+    <section id="experience" class="section stack anchor-target" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="heading-3">{{ 'about.experience.title' | transloco }}</h2>
+      @if (experience.length) {
+        <ol class="timeline list-plain">
+          @for (item of experience; track item.key) {
+            <li class="timeline-item">
+              <span class="timeline-period">
+                {{ 'about.experience.items.' + item.key + '.period' | transloco }}
+              </span>
+              <h3 class="timeline-title">
+                {{ 'about.experience.items.' + item.key + '.role' | transloco }}
+              </h3>
+              <p class="timeline-place">
+                {{ 'about.experience.items.' + item.key + '.place' | transloco }}
+              </p>
+              <p class="text-muted">
+                {{ 'about.experience.items.' + item.key + '.description' | transloco }}
+              </p>
+              <ul class="timeline-points">
+                @for (point of item.highlights; track point) {
+                  <li>
+                    {{ 'about.experience.items.' + item.key + '.highlights.' + point | transloco }}
+                  </li>
+                }
+              </ul>
+              <ul
+                class="cluster cluster-sm list-plain timeline-stack"
+                [attr.aria-label]="'about.experience.stackLabel' | transloco"
+              >
+                @for (tech of item.stack; track tech) {
+                  <li class="tag">{{ tech }}</li>
+                }
+              </ul>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="card text-muted">{{ 'about.experience.empty' | transloco }}</p>
+      }
+    </section>
+
+    <section id="stack" class="section stack stack-lg anchor-target" aria-labelledby="skills-title">
+      <header class="section-header">
+        <h2 id="skills-title" class="heading-3">{{ 'about.skills.title' | transloco }}</h2>
+        <p class="text-muted">{{ 'about.skills.intro' | transloco }}</p>
+      </header>
+      <ol class="layers list-plain">
+        @for (group of skillGroups; track group.key) {
+          <li [class]="'layer layer-' + group.tone">
+            <div class="layer-head">
+              <span class="layer-icon" aria-hidden="true"><app-icon [name]="group.icon" /></span>
+              <div>
+                <h3 class="layer-title" [attr.id]="'stack-' + group.key">
+                  {{ 'about.skills.groups.' + group.key + '.title' | transloco }}
+                </h3>
+                <p class="layer-text">
+                  {{ 'about.skills.groups.' + group.key + '.description' | transloco }}
+                </p>
+              </div>
+            </div>
+            <ul class="skill-list list-plain" [attr.aria-labelledby]="'stack-' + group.key">
+              @for (skill of group.items; track skill.name) {
+                <li class="skill">
+                  <span class="skill-logo" aria-hidden="true">
+                    @if (skill.logo) {
+                      <img
+                        [class.skill-logo-light]="skill.logoDark"
+                        [src]="'images/tech/' + skill.logo + '.svg'"
+                        alt=""
+                        width="32"
+                        height="32"
+                        loading="lazy"
+                      />
+                      @if (skill.logoDark) {
+                        <img
+                          class="skill-logo-dark"
+                          [src]="'images/tech/' + skill.logoDark + '.svg'"
+                          alt=""
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      }
+                    } @else if (skill.icon) {
+                      <app-icon [name]="skill.icon" />
+                    }
+                  </span>
+                  <span class="skill-name">{{ skill.name }}</span>
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="education" class="section stack anchor-target" aria-labelledby="education-title">
+      <h2 id="education-title" class="heading-3">{{ 'about.education.title' | transloco }}</h2>
+      <ol class="timeline list-plain">
+        <li class="timeline-item">
+          <span class="timeline-period">{{ 'about.education.riwi.period' | transloco }}</span>
+          <h3 class="timeline-title">{{ 'about.education.riwi.title' | transloco }}</h3>
+          <p class="timeline-place">{{ 'about.education.riwi.place' | transloco }}</p>
+          <p class="text-muted">{{ 'about.education.riwi.description' | transloco }}</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- In-page index (fixed at the screen edge): no numbers, just the sections. Fragment links keep working under <base href>. -->
+  <nav class="toc" [attr.aria-label]="'about.toc.label' | transloco">
+    <ul class="toc-list list-plain">
+      @for (id of sections; track id) {
+        <li>
+          <a
+            class="toc-link"
+            routerLink="."
+            [fragment]="id"
+            [class.is-active]="active() === id"
+            [attr.aria-current]="active() === id ? 'location' : null"
+            (click)="select(id)"
+          >
+            {{ 'about.toc.' + id | transloco }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>
