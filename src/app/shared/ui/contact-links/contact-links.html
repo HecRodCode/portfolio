@@ -1,0 +1,23 @@
+<ul class="contact-links list-plain" [attr.aria-label]="'contact.title' | transloco">
+  <li>
+    <a class="contact-links-email" [href]="'mailto:' + email">
+      <app-icon name="mail" />
+      {{ email }}
+    </a>
+  </li>
+  @for (profile of profiles; track profile.key) {
+    <li>
+      <a
+        class="btn btn-outline btn-icon"
+        appExternalLink
+        [href]="profile.url"
+        [attr.aria-label]="
+          ('contact.' + profile.key | transloco) + ' ' + ('a11y.newTab' | transloco)
+        "
+        [attr.title]="'contact.' + profile.key | transloco"
+      >
+        <app-icon [name]="profile.icon" />
+      </a>
+    </li>
+  }
+</ul>

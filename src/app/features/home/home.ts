@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '../../core/i18n/language.service';
 import { SITE } from '../../core/site.config';
+import { ContactLinks } from '../../shared/ui/contact-links/contact-links';
 import { Icon } from '../../shared/ui/icon/icon';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslocoPipe, Icon],
+  imports: [RouterLink, TranslocoPipe, Icon, ContactLinks],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -7,9 +7,6 @@ import { projectExists } from './features/project-detail/project-exists.guard';
 const projectTitle: PageTitleKey = (route) =>
   `projects.items.${findProject(route.paramMap.get('slug'))?.key}.title`;
 
-const placeholder = () =>
-  import('./features/placeholder/placeholder-page').then((m) => m.PlaceholderPage);
-
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: redirectToPreferredLang },
   {
@@ -18,7 +15,6 @@ export const routes: Routes = [
     canActivate: [langActivate],
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
-      // Temporary pages: each section replaces its placeholder in its own feature branch.
       {
         path: '',
         pathMatch: 'full',
@@ -42,7 +38,11 @@ export const routes: Routes = [
           import('./features/project-detail/project-detail').then((m) => m.ProjectDetail),
         data: { titleKey: projectTitle },
       },
-      { path: 'contact', loadComponent: placeholder, data: { titleKey: 'nav.contact' } },
+      {
+        path: 'contact',
+        loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
+        data: { titleKey: 'nav.contact' },
+      },
       {
         path: 'styles',
         loadComponent: () =>

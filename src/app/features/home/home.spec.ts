@@ -15,8 +15,15 @@ describe('Home', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.querySelector('h1')?.textContent).toContain(SITE.name);
-    const hrefs = [...root.querySelectorAll('a.btn')].map((a) => a.getAttribute('href'));
+    const hrefs = [...root.querySelectorAll('.cluster > a.btn')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(['/es/about', '/es/projects', '/es/contact']);
     expect(root.querySelector('img')?.getAttribute('alt')).toBeTruthy();
+
+    // Contact is reachable without leaving the first screen
+    expect(root.querySelector(`.contact-links a[href="mailto:${SITE.email}"]`)).not.toBeNull();
+    for (const url of [SITE.linkedin, SITE.github]) {
+      const link = root.querySelector<HTMLAnchorElement>(`.contact-links a[href="${url}"]`);
+      expect(link?.getAttribute('aria-label')).toBeTruthy();
+    }
   });
 });

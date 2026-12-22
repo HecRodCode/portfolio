@@ -1,0 +1,83 @@
+/* Contact page: email card with a copy button, profile link cards, location line */
+.contact-email,
+.contact-link {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-fill);
+  color: var(--color-on-fill);
+}
+
+.contact-link .contact-icon {
+  background: var(--color-secondary-fill);
+}
+
+.contact-icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.contact-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.contact-label {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.contact-link > app-icon {
+  color: var(--color-muted);
+}
+
+.contact-location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+}
+
+/* Compact contact row (home hero): email as text, profiles as icon buttons */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.contact-links-email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: var(--space-2);
+  color: var(--color-muted);
+  font-weight: var(--weight-medium);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.contact-links-email:hover {
+  color: var(--color-primary);
+}
