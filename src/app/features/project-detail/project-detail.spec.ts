@@ -6,7 +6,8 @@ import { PROJECTS } from '../../data/projects';
 import { ProjectDetail } from './project-detail';
 
 describe('ProjectDetail', () => {
-  const project = PROJECTS[0];
+  // Not every project has a public repository (client work links only to the live site).
+  const project = PROJECTS.find(({ links }) => links.repo) ?? PROJECTS[0];
 
   async function render() {
     TestBed.configureTestingModule({

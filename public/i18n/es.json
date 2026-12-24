@@ -145,7 +145,7 @@
   },
   "projects": {
     "title": "Proyectos",
-    "intro": "Proyectos personales con el código abierto para que los revises. Cada uno cuenta qué problema resuelve, qué hice y hasta dónde llega.",
+    "intro": "Proyectos personales, en equipo y para clientes. Cada uno cuenta qué problema resuelve, qué hice y hasta dónde llega.",
     "status": {
       "done": "Terminado",
       "wip": "En progreso"
@@ -165,6 +165,19 @@
       "scope": "Alcance"
     },
     "items": {
+      "odontogamma": {
+        "title": "Sitio web de Odontogamma Oriente",
+        "summary": "El sitio de una clínica odontológica del Oriente antioqueño, en español e inglés, con valoración virtual, asistente de chat y despliegue automatizado.",
+        "problem": "La clínica atiende pacientes de la región y también a personas que viajan desde otros países para su tratamiento. Necesitaba un sitio rápido, bien posicionado en español e inglés, y una forma de recibir solicitudes de valoración con fotos antes de la primera cita.",
+        "role": "Trabajo en equipo en MGLabs. Me sumé en octubre de 2026 y desde entonces he hecho la mayor parte de los cambios: internacionalización, SEO, integración con Supabase, seguridad y despliegue.",
+        "highlights": {
+          "i18n": "Internacionalización con Transloco en español, inglés de Estados Unidos e inglés británico, con rutas por idioma, etiquetas hreflang, sitemap y redirecciones 301.",
+          "intake": "Valoración virtual que envía el formulario a Supabase con consentimiento del paciente, validación por campo y entre 3 y 6 fotos; el asistente de chat usa una función de Supabase y entrega una precotización en PDF.",
+          "security": "Content-Security-Policy generada en el build para todas las páginas y actualización de dependencias para cerrar las alertas de Dependabot.",
+          "deploy": "Páginas prerenderizadas y despliegue a un VPS con GitHub Actions: el build se sube por rsync y el contenedor de Nginx se recrea con Docker Compose."
+        },
+        "scope": "El repositorio es privado porque es trabajo para un cliente, así que el enlace lleva al sitio en producción. El proyecto sigue en desarrollo activo."
+      },
       "lakehouse": {
         "title": "Lakehouse E2E en AWS",
         "summary": "Un lakehouse de punta a punta en AWS que lleva 42 millones de eventos de e-commerce desde un CSV hasta un modelo en estrella listo para análisis.",
@@ -177,6 +190,19 @@
           "gold": "Modelo en estrella con dbt sobre Athena (fact_ventas, dim_producto, dim_fecha) con 19 pruebas en verde, e infraestructura como código con Terraform."
         },
         "scope": "Procesa octubre de 2019 (42,4 millones de eventos), uno de los siete meses del dataset. Spark corre en local y usa S3 y Glue en AWS; el cómputo en EC2 queda como siguiente paso."
+      },
+      "kairo": {
+        "title": "Kairo: rutas de aprendizaje con IA",
+        "summary": "Plataforma que convierte los datos académicos y el diagnóstico de habilidades blandas de cada estudiante de Riwi en un plan de estudio personalizado de 20 días.",
+        "problem": "El bootcamp de Riwi avanza rápido y no todos los estudiantes llevan el mismo ritmo. Los líderes de equipo necesitaban detectar a tiempo a quienes estaban en riesgo, y los estudiantes, un plan de refuerzo ajustado a su avance.",
+        "role": "Proyecto integrador en un equipo de cinco personas. Fui líder de backend y responsable de la documentación: trabajé en la API de Node.js, en el microservicio de IA en Python y en parte del frontend.",
+        "highlights": {
+          "gateway": "API en Express que actúa como gateway: autenticación local y con OAuth (Google y GitHub), verificación con código OTP por correo y sesiones guardadas en PostgreSQL.",
+          "ai": "Microservicio en FastAPI que genera con un LLM (Llama 3.3 vía Groq) el plan de 20 días y los ejercicios diarios, y extrae texto de PDF para búsquedas tipo RAG.",
+          "data": "PostgreSQL en Supabase con ENUMs propios y planes guardados como JSONB; un registro inmutable de eventos sostiene el puntaje Kairo Score.",
+          "realtime": "Notificaciones en tiempo real con Server-Sent Events y despliegue en Railway, con servicios separados para Node.js y Python."
+        },
+        "scope": "Proyecto académico de la cohorte 6 de Riwi (clan Turing), desarrollado entre febrero y marzo de 2026. El código está en la organización del equipo, no en mi cuenta personal."
       }
     }
   },
