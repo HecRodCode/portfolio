@@ -151,7 +151,7 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Personal projects with open source code for you to review. Each one explains the problem it solves, what I did and how far it goes.",
+    "intro": "Personal, team and client projects. Each one explains the problem it solves, what I did and how far it goes.",
     "status": {
       "done": "Completed",
       "wip": "In progress"
@@ -171,6 +171,19 @@
       "scope": "Scope"
     },
     "items": {
+      "odontogamma": {
+        "title": "Odontogamma Oriente website",
+        "summary": "The website of a dental clinic in eastern Antioquia, Colombia, in Spanish and English, with a virtual assessment form, a chat assistant and automated deployment.",
+        "problem": "The clinic treats local patients and also people who travel from other countries for their treatment. It needed a fast site that ranks well in Spanish and English, and a way to receive assessment requests with photos before the first appointment.",
+        "role": "Team work at MGLabs. I joined in October 2026 and have made most of the changes since then: internationalization, SEO, the Supabase integration, security and deployment.",
+        "highlights": {
+          "i18n": "Internationalization with Transloco in Spanish, US English and British English, with per-language routes, hreflang tags, a sitemap and 301 redirects.",
+          "intake": "A virtual assessment form that sends its data to Supabase with patient consent, per-field validation and 3 to 6 photos; the chat assistant calls a Supabase function and delivers a pre-quotation as a PDF.",
+          "security": "A Content-Security-Policy generated at build time for every page, and dependency updates to close the Dependabot alerts.",
+          "deploy": "Prerendered pages and deployment to a VPS with GitHub Actions: the build is uploaded with rsync and the Nginx container is recreated with Docker Compose."
+        },
+        "scope": "The repository is private because this is client work, so the link goes to the live site. The project is still in active development."
+      },
       "lakehouse": {
         "title": "End-to-end lakehouse on AWS",
         "summary": "An end-to-end lakehouse on AWS that takes 42 million e-commerce events from a CSV file to an analysis-ready star schema.",
@@ -183,6 +196,19 @@
           "gold": "Star schema built with dbt on Athena (fact_ventas, dim_producto, dim_fecha) with all 19 tests passing, and infrastructure as code with Terraform."
         },
         "scope": "Processes October 2019 (42.4 million events), one of the dataset's seven months. Spark runs locally and uses S3 and Glue on AWS; EC2 compute is the next step."
+      },
+      "kairo": {
+        "title": "Kairo: AI-powered learning paths",
+        "summary": "A platform that turns each Riwi student's academic data and soft skills assessment into a personalized 20-day study plan.",
+        "problem": "Riwi's bootcamp moves fast and not every student keeps the same pace. Team leaders needed to spot at-risk students early, and students needed a study plan adjusted to their progress.",
+        "role": "Capstone project in a team of five. I was the backend lead and owned the documentation: I worked on the Node.js API, the Python AI microservice and part of the frontend.",
+        "highlights": {
+          "gateway": "An Express API that acts as the gateway: local and OAuth sign-in (Google and GitHub), email OTP verification and sessions stored in PostgreSQL.",
+          "ai": "A FastAPI microservice that uses an LLM (Llama 3.3 through Groq) to generate the 20-day plan and the daily exercises, and extracts text from PDFs for RAG-style search.",
+          "data": "PostgreSQL on Supabase with custom ENUMs and plans stored as JSONB; an immutable event log backs the Kairo Score.",
+          "realtime": "Real-time notifications with Server-Sent Events and deployment on Railway, with separate services for Node.js and Python."
+        },
+        "scope": "Academic project from Riwi's cohort 6 (Turing clan), built between February and March 2026. The code lives in the team's organization, not in my personal account."
       }
     }
   },
