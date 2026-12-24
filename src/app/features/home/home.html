@@ -41,6 +41,10 @@
       <a class="btn btn-outline btn-lg" [routerLink]="['/', lang(), 'contact']">
         {{ 'home.cta.contact' | transloco }}
       </a>
+      <a class="btn btn-outline btn-lg" [href]="site.cv" download>
+        <app-icon name="download" />
+        {{ 'cv.download' | transloco }}
+      </a>
     </div>
     <app-contact-links />
   </div>

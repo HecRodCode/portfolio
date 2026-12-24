@@ -5,7 +5,7 @@ import { SITE } from '../../core/site.config';
 import { Home } from './home';
 
 describe('Home', () => {
-  it('shows the name, the portrait and links to about, projects and contact', async () => {
+  it('shows the name, the portrait and links to about, projects, contact and the CV', async () => {
     TestBed.configureTestingModule({
       imports: [Home],
       providers: [provideRouter([]), provideTestTransloco()],
@@ -16,7 +16,7 @@ describe('Home', () => {
 
     expect(root.querySelector('h1')?.textContent).toContain(SITE.name);
     const hrefs = [...root.querySelectorAll('.cluster > a.btn')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/es/about', '/es/projects', '/es/contact']);
+    expect(hrefs).toEqual(['/es/about', '/es/projects', '/es/contact', SITE.cv]);
     expect(root.querySelector('img')?.getAttribute('alt')).toBeTruthy();
 
     // Contact is reachable without leaving the first screen
