@@ -43,8 +43,10 @@ export class About {
     { key: 'location', icon: 'map-pin' },
     { key: 'role', icon: 'laptop' },
     { key: 'focus', icon: 'cloud' },
-    { key: 'studying', icon: 'graduation-cap' },
+    { key: 'training', icon: 'graduation-cap' },
   ] as const;
+  /** Education entries, most recent first. */
+  protected readonly education = ['riwi', 'sena'] as const;
 
   constructor() {
     const destroyRef = inject(DestroyRef);

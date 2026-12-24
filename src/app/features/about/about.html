@@ -151,12 +151,16 @@
     <section id="education" class="section stack anchor-target" aria-labelledby="education-title">
       <h2 id="education-title" class="heading-3">{{ 'about.education.title' | transloco }}</h2>
       <ol class="timeline list-plain">
-        <li class="timeline-item">
-          <span class="timeline-period">{{ 'about.education.riwi.period' | transloco }}</span>
-          <h3 class="timeline-title">{{ 'about.education.riwi.title' | transloco }}</h3>
-          <p class="timeline-place">{{ 'about.education.riwi.place' | transloco }}</p>
-          <p class="text-muted">{{ 'about.education.riwi.description' | transloco }}</p>
-        </li>
+        @for (key of education; track key) {
+          <li class="timeline-item">
+            <span class="timeline-period">
+              {{ 'about.education.' + key + '.period' | transloco }}
+            </span>
+            <h3 class="timeline-title">{{ 'about.education.' + key + '.title' | transloco }}</h3>
+            <p class="timeline-place">{{ 'about.education.' + key + '.place' | transloco }}</p>
+            <p class="text-muted">{{ 'about.education.' + key + '.description' | transloco }}</p>
+          </li>
+        }
       </ol>
     </section>
   </div>

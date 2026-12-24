@@ -27,7 +27,7 @@
   },
   "home": {
     "greeting": "Hi, I'm",
-    "role": "Web & data developer",
+    "role": "Backend developer",
     "intro": "I've loved computers for as long as I can remember, and over the years it became my job. Away from the screen, you'll find me on my bike or surrounded by cats :)",
     "cta": {
       "about": "About me",
@@ -42,13 +42,13 @@
       "p1": "I'm a software developer from Medellín, focused on backend and cloud. I'm 20 and I currently lead development of a compliance and audit SaaS platform at Next Audit & Consulting.",
       "path": {
         "title": "How I started",
-        "text": "My first contact with programming was the Systems Technician program at SENA. I wanted to understand what was behind the websites I used: how systems connect and what happens to information. That curiosity led me to backend."
+        "text": "My first contact with programming was a vocational program in Systems at SENA, during high school. I wanted to understand what was behind the websites I used: how systems connect and what happens to information. That curiosity led me to backend."
       },
       "data": {
         "title": "Discovering data",
         "textBefore": "At ",
         "link": "Riwi",
-        "textAfter": ", a technology training center, I'm following the Data Analysis track: data modeling, ETL, SQL and Python applied to business problems."
+        "textAfter": ", a technology training center, I completed the Software Development bootcamp with a focus on Data Analytics: data modeling, ETL, SQL and Python applied to business problems."
       },
       "now": {
         "title": "Today",
@@ -69,9 +69,9 @@
         "label": "Focus",
         "value": "Backend and cloud"
       },
-      "studying": {
-        "label": "Studying",
-        "value": "Data Analysis · Riwi"
+      "training": {
+        "label": "Training",
+        "value": "Software Development · Riwi"
       }
     },
     "skills": {
@@ -99,10 +99,16 @@
     "education": {
       "title": "Education",
       "riwi": {
-        "period": "In progress",
-        "title": "Advanced Data Analysis track",
+        "period": "Nov. 2025 – Nov. 2026",
+        "title": "Software Development with a focus on Data Analytics",
         "place": "Riwi",
-        "description": "Data modeling, ETL, SQL and Python, along with English and soft skills."
+        "description": "12-month bootcamp: data modeling, ETL, SQL and Python, along with English and soft skills."
+      },
+      "sena": {
+        "period": "2022 – 2024",
+        "title": "Vocational program in Systems",
+        "place": "SENA",
+        "description": "My first training in technology, during high school."
       }
     },
     "toc": {
