@@ -27,7 +27,7 @@
   },
   "home": {
     "greeting": "Hola, soy",
-    "role": "Desarrollador web y de datos",
+    "role": "Desarrollador backend",
     "intro": "La informática me encanta desde que tengo memoria, y con los años se volvió mi trabajo. Fuera de la pantalla me encuentras en la bici o rodeado de gatos :)",
     "cta": {
       "about": "Sobre mí",
@@ -42,13 +42,13 @@
       "p1": "Soy desarrollador de software en Medellín, enfocado en backend y cloud. Tengo 20 años y hoy lidero el desarrollo de una plataforma SaaS de cumplimiento y auditoría en Next Audit & Consulting.",
       "path": {
         "title": "Cómo empecé",
-        "text": "Mi primer contacto con la programación fue el Técnico en Sistemas del SENA. Quería entender qué había detrás de las páginas que usaba: cómo se conectan los sistemas y qué pasa con la información. Esa curiosidad me llevó al backend."
+        "text": "Mi primer contacto con la programación fue la media técnica en Sistemas del SENA. Quería entender qué había detrás de las páginas que usaba: cómo se conectan los sistemas y qué pasa con la información. Esa curiosidad me llevó al backend."
       },
       "data": {
         "title": "Descubrir los datos",
         "textBefore": "En ",
         "link": "Riwi",
-        "textAfter": ", un centro de entrenamiento en tecnología, sigo la ruta de Análisis de Datos: modelado, ETL, SQL y Python aplicados a problemas de negocio."
+        "textAfter": ", un centro de entrenamiento en tecnología, hice el bootcamp de Desarrollo de Software con enfoque en Analítica de Datos: modelado, ETL, SQL y Python aplicados a problemas de negocio."
       },
       "now": {
         "title": "Hoy",
@@ -69,9 +69,9 @@
         "label": "Enfoque",
         "value": "Backend y cloud"
       },
-      "studying": {
-        "label": "Estudiando",
-        "value": "Análisis de Datos · Riwi"
+      "training": {
+        "label": "Formación",
+        "value": "Desarrollo de Software · Riwi"
       }
     },
     "skills": {
@@ -99,10 +99,16 @@
     "education": {
       "title": "Formación",
       "riwi": {
-        "period": "En curso",
-        "title": "Ruta avanzada de Análisis de Datos",
+        "period": "Nov. 2025 – nov. 2026",
+        "title": "Desarrollo de Software con enfoque en Analítica de Datos",
         "place": "Riwi",
-        "description": "Modelado de datos, ETL, SQL y Python, junto con inglés y habilidades blandas."
+        "description": "Bootcamp de 12 meses: modelado de datos, ETL, SQL y Python, junto con inglés y habilidades blandas."
+      },
+      "sena": {
+        "period": "2022 – 2024",
+        "title": "Media técnica en Sistemas",
+        "place": "SENA",
+        "description": "Mi primera formación en tecnología, durante el bachillerato."
       }
     },
     "toc": {

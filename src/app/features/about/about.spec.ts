@@ -16,7 +16,7 @@ describe('About', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('renders the story, the facts, every skill and the education entry', async () => {
+  it('renders the story, the facts, every skill and the education entries', async () => {
     const root = await render();
 
     expect(root.querySelector('h1')).not.toBeNull();
@@ -26,7 +26,7 @@ describe('About', () => {
 
     const total = SKILL_GROUPS.reduce((sum, group) => sum + group.items.length, 0);
     expect(root.querySelectorAll('.skill').length).toBe(total);
-    expect(root.querySelectorAll('#education .timeline-item').length).toBe(1);
+    expect(root.querySelectorAll('#education .timeline-item').length).toBe(2);
   });
 
   it('shows a logo (image or icon) for every skill', async () => {
