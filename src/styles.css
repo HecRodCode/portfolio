@@ -35,7 +35,10 @@
 @import './styles/components/story.css';
 @import './styles/components/skill.css';
 @import './styles/components/timeline.css';
+@import './styles/components/device.css';
+@import './styles/components/cover.css';
 @import './styles/components/project.css';
+@import './styles/components/app-demo.css';
 @import './styles/components/contact.css';
 @import './styles/components/toc.css';
 @import './styles/components/swatch.css';

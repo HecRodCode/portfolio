@@ -1,34 +1,50 @@
-<section class="section container container-md stack stack-lg" aria-labelledby="projects-title">
+<section class="section container stack stack-lg" aria-labelledby="projects-title">
   <header class="section-header">
     <h1 id="projects-title" class="heading-1">{{ 'projects.title' | transloco }}</h1>
     <p class="lead">{{ 'projects.intro' | transloco }}</p>
   </header>
 
-  <ul class="stack list-plain">
-    @for (project of projects; track project.slug) {
+  <ul class="grid grid-cards list-plain">
+    @for (project of projects; track project.slug; let i = $index) {
       <li class="card card-interactive project-card">
-        <p class="project-meta">
-          <span>{{ project.year }}</span>
-          <span class="tag tag-primary">{{ 'projects.status.' + project.status | transloco }}</span>
-        </p>
-        <h2 class="card-title">
-          <a class="project-card-link" [routerLink]="['/', lang(), 'projects', project.slug]">
-            {{ 'projects.items.' + project.key + '.title' | transloco }}
-          </a>
-        </h2>
-        <p class="text-muted">{{ 'projects.items.' + project.key + '.summary' | transloco }}</p>
-        <ul
-          class="cluster cluster-sm list-plain"
-          [attr.aria-label]="'projects.stackLabel' | transloco"
-        >
-          @for (tech of project.stack; track tech) {
-            <li class="tag">{{ tech }}</li>
-          }
-        </ul>
-        <span class="project-card-more" aria-hidden="true">
-          {{ 'projects.viewDetail' | transloco }}
-          <app-icon name="arrow-right" />
-        </span>
+        <app-project-cover [project]="project" [sizes]="coverSizes" [priority]="i < 2" />
+        <div class="project-card-body">
+          <p class="project-meta">
+            <span class="tag tag-primary">{{ 'projects.kind.' + project.kind | transloco }}</span>
+            <span>{{ project.year }} · {{ 'projects.status.' + project.status | transloco }}</span>
+          </p>
+          <div class="project-heading">
+            @if (project.logo) {
+              <img class="project-logo" [src]="project.logo" width="40" height="40" alt="" />
+            }
+            <h2 class="card-title">
+              <a class="project-card-link" [routerLink]="['/', lang(), 'projects', project.slug]">
+                {{ 'projects.items.' + project.key + '.title' | transloco }}
+              </a>
+            </h2>
+          </div>
+          <p class="text-muted">{{ 'projects.items.' + project.key + '.summary' | transloco }}</p>
+          <ul
+            class="cluster cluster-sm list-plain"
+            [attr.aria-label]="'projects.stackLabel' | transloco"
+          >
+            @for (tech of project.mainStack; track tech) {
+              <li class="tag">{{ tech }}</li>
+            }
+            @if (project.moreStack) {
+              <li class="text-muted text-small">
+                <span aria-hidden="true">+{{ project.moreStack }}</span>
+                <span class="visually-hidden">{{
+                  'projects.moreStack' | transloco: { count: project.moreStack }
+                }}</span>
+              </li>
+            }
+          </ul>
+          <span class="project-card-more" aria-hidden="true">
+            {{ 'projects.viewDetail' | transloco }}
+            <app-icon name="arrow-right" />
+          </span>
+        </div>
       </li>
     }
   </ul>

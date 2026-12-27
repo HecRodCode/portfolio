@@ -30,18 +30,18 @@
       <p class="heading-3 text-primary">{{ 'home.role' | transloco }}</p>
     </div>
     <p class="lead">{{ 'home.intro' | transloco }}</p>
-    <div class="cluster">
-      <a class="btn btn-primary btn-lg btn-shadow btn-arrow" [routerLink]="['/', lang(), 'about']">
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-shadow btn-arrow" [routerLink]="['/', lang(), 'about']">
         {{ 'home.cta.about' | transloco }}
         <app-icon name="arrow-right" />
       </a>
-      <a class="btn btn-outline btn-lg" [routerLink]="['/', lang(), 'projects']">
+      <a class="btn btn-outline" [routerLink]="['/', lang(), 'projects']">
         {{ 'home.cta.projects' | transloco }}
       </a>
-      <a class="btn btn-outline btn-lg" [routerLink]="['/', lang(), 'contact']">
+      <a class="btn btn-outline" [routerLink]="['/', lang(), 'contact']">
         {{ 'home.cta.contact' | transloco }}
       </a>
-      <a class="btn btn-outline btn-lg" [href]="site.cv" download>
+      <a class="btn btn-outline" [href]="site.cv" download>
         <app-icon name="download" />
         {{ 'cv.download' | transloco }}
       </a>

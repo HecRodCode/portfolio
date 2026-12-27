@@ -1,0 +1,59 @@
+<div class="stack stack-lg">
+  <section class="app-demo" aria-labelledby="project-demo">
+    <div class="phone app-demo-phone">
+      <video
+        #video
+        class="phone-screen"
+        [src]="demo().folder + '/demo.mp4'"
+        [poster]="demo().folder + '/demo-poster.webp'"
+        [attr.aria-label]="'projects.demo.video' | transloco"
+        width="540"
+        height="1170"
+        preload="none"
+        playsinline
+      ></video>
+      @if (!started()) {
+        <button
+          type="button"
+          class="btn btn-primary btn-icon phone-play"
+          [attr.aria-label]="'projects.demo.play' | transloco"
+          (click)="play()"
+        >
+          <app-icon name="play" />
+        </button>
+      }
+    </div>
+    <div class="stack stack-sm">
+      <h2 id="project-demo" class="heading-3">{{ 'projects.demo.title' | transloco }}</h2>
+      <p>{{ base() + '.demo.text' | transloco }}</p>
+      <p class="text-muted text-small">{{ 'projects.demo.note' | transloco }}</p>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="project-screens">
+    <h2 id="project-screens" class="heading-4">{{ 'projects.demo.screens' | transloco }}</h2>
+    <!-- Focusable because on small screens it scrolls sideways -->
+    <div class="screens" role="group" aria-labelledby="project-screens" tabindex="0">
+      @for (screen of screens(); track screen.id) {
+        <figure class="screen">
+          <div class="phone">
+            <img
+              class="phone-screen"
+              loading="lazy"
+              [src]="screen.image"
+              width="540"
+              height="1170"
+              [alt]="
+                'projects.demo.screenAlt' | transloco: { name: (screen.key + '.title' | transloco) }
+              "
+            />
+          </div>
+          <figcaption class="screen-caption">
+            <strong>{{ screen.key + '.title' | transloco }}</strong>
+            <span class="text-muted">{{ screen.key + '.text' | transloco }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+</div>

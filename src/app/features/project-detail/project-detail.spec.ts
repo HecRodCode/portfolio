@@ -9,7 +9,7 @@ describe('ProjectDetail', () => {
   // Not every project has a public repository (client work links only to the live site).
   const project = PROJECTS.find(({ links }) => links.repo) ?? PROJECTS[0];
 
-  async function render() {
+  async function render(shown = project) {
     TestBed.configureTestingModule({
       imports: [ProjectDetail],
       providers: [
@@ -17,7 +17,7 @@ describe('ProjectDetail', () => {
         provideTestTransloco(),
         {
           provide: ActivatedRoute,
-          useValue: { paramMap: of(convertToParamMap({ slug: project.slug })) },
+          useValue: { paramMap: of(convertToParamMap({ slug: shown.slug })) },
         },
       ],
     });
@@ -40,5 +40,23 @@ describe('ProjectDetail', () => {
 
     expect(repo?.target).toBe('_blank');
     expect(root.querySelector('.back-link')?.getAttribute('href')).toContain('/projects');
+  });
+
+  it('shows the cover of projects without an app demo', async () => {
+    const root = await render(PROJECTS.find(({ appDemo }) => !appDemo));
+
+    expect(root.querySelector('.cover')).not.toBeNull();
+    expect(root.querySelector('app-app-demo')).toBeNull();
+  });
+
+  it('shows the walkthrough and every screen of a mobile app instead of the cover', async () => {
+    const app = PROJECTS.find(({ appDemo }) => appDemo)!;
+    const root = await render(app);
+
+    expect(root.querySelector('.cover')).toBeNull();
+    expect(root.querySelector('video')?.getAttribute('src')).toBe(
+      `${app.appDemo!.folder}/demo.mp4`,
+    );
+    expect(root.querySelectorAll('.screen').length).toBe(app.appDemo!.screens.length);
   });
 });

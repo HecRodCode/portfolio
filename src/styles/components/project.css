@@ -1,6 +1,36 @@
-/* Project card in the list: the title link covers the whole card */
+/* Project card in the list: cover on top, and the title link covers the whole card */
 .project-card {
   position: relative;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+/* Logo next to the project title */
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.project-logo {
+  width: var(--project-logo, 2.5rem);
+  height: var(--project-logo, 2.5rem);
+  flex: none;
+  border-radius: 22%;
+}
+
+.project-heading-lg {
+  --project-logo: 3.5rem;
+  gap: var(--space-4);
 }
 
 .project-card-link::after {
@@ -21,6 +51,8 @@
 
 .project-card-more {
   display: inline-flex;
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
   align-items: center;
   gap: var(--space-2);
   color: var(--color-primary);
@@ -36,7 +68,7 @@
   transition: transform var(--duration-fast) var(--ease);
 }
 
-/* Year + status line above a project title */
+/* Kind, year and status line above a project title */
 .project-meta {
   display: flex;
   align-items: center;

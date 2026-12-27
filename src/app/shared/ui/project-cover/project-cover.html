@@ -1,0 +1,55 @@
+@let cover = project().cover;
+<div
+  class="cover"
+  role="img"
+  [attr.aria-label]="'projects.items.' + project().key + '.coverAlt' | transloco"
+>
+  @switch (cover.type) {
+    @case ('browser') {
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="browser-dots"></span>
+          @if (host(); as host) {
+            <span class="browser-address">{{ host }}</span>
+          }
+        </div>
+        <img
+          class="browser-page"
+          [attr.loading]="loading()"
+          [attr.sizes]="sizes()"
+          [attr.srcset]="cover.image + '-800.webp 800w, ' + cover.image + '-1600.webp 1600w'"
+          [src]="cover.image + '-1600.webp'"
+          width="1600"
+          height="1000"
+          alt=""
+        />
+      </div>
+    }
+    @case ('phones') {
+      <div class="cover-phones">
+        @for (screen of cover.screens; track screen) {
+          <div class="phone">
+            <img
+              class="phone-screen"
+              [attr.loading]="loading()"
+              [src]="screen"
+              width="540"
+              height="1170"
+              alt=""
+            />
+          </div>
+        }
+      </div>
+    }
+    @case ('flow') {
+      <div class="flow">
+        @for (step of cover.steps; track step.name) {
+          <div class="flow-step">
+            <span class="flow-name">{{ step.name }}</span>
+            <span class="flow-detail">{{ step.detail }}</span>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,100 @@
+/* Project cover: a two-color stage from the active palette, with what there is to show standing on its
+   lower edge. Sizes are in container units, so it looks the same on a card and on a full page. */
+.cover {
+  container-type: inline-size;
+  display: grid;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    var(--color-primary-soft) 0 58%,
+    var(--color-secondary-soft) 58%
+  );
+}
+
+.cover-framed .cover {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.cover .browser {
+  align-self: start;
+  width: 86cqi;
+  margin: 7cqi auto 0;
+}
+
+.cover-phones {
+  display: flex;
+  justify-content: center;
+  gap: 4cqi;
+}
+
+.cover-phones .phone {
+  --phone-width: 25cqi;
+  align-self: start;
+  margin-block-start: 16cqi;
+}
+
+.cover-phones .phone:nth-child(2) {
+  margin-block-start: 7cqi;
+}
+
+/* Pipeline stages, one step further to the right each time; the last one is the result */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 3cqi;
+  padding-inline: 8cqi;
+}
+
+.flow-step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 60cqi;
+  padding: 2cqi 4cqi;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.flow-step:nth-child(2) {
+  margin-inline-start: 8cqi;
+}
+.flow-step:nth-child(3) {
+  margin-inline-start: 16cqi;
+}
+.flow-step:nth-child(4) {
+  margin-inline-start: 24cqi;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  height: 3cqi;
+  border-inline-start: 2px dashed var(--color-muted);
+}
+
+.flow-step:last-child {
+  border-color: transparent;
+  background: var(--color-primary-fill);
+  color: var(--color-on-fill);
+}
+
+.flow-name {
+  font-family: var(--font-heading);
+  font-size: clamp(0.875rem, 4cqi, 1.75rem);
+  font-weight: var(--weight-bold);
+}
+
+.flow-detail {
+  font-size: clamp(0.625rem, 2.6cqi, 1rem);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}

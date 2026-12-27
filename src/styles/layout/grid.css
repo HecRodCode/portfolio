@@ -12,3 +12,8 @@
 .grid-4 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
+
+/* Large cards: two per row at most */
+.grid-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}

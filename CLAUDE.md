@@ -6,8 +6,8 @@ La imagen de referencia solo inspira la estructura. No copiar colores, imágenes
 
 ## REGLA CRÍTICA: ramas
 - Una rama por **tema**, no por tarea: `feat/base-styles` (todo lo de estilos), `feat/i18n`, `feat/layout-sidebar`, `feat/home`, `feat/projects`, etc. No crear una rama nueva por cada cambio pequeño.
-- Si el trabajo pertenece a un tema que ya tiene rama, **reutilizar esa rama**: `git switch <rama>` y `git merge --ff-only develop` (tras `git pull` en `develop`) para actualizarla. Solo se crea rama nueva (desde `develop`) cuando es un tema nuevo.
-- Nunca trabajar directamente en `develop` ni `main`. Antes de empezar, comprobar que no hay cambios sin commitear de otro tema.
+- Si el trabajo pertenece a un tema que ya tiene rama, **reutilizar esa rama**: `git switch <rama>` y `git merge --ff-only main` (tras `git pull` en `main`) para actualizarla. Solo se crea rama nueva (desde `main`) cuando es un tema nuevo.
+- Nunca trabajar directamente en `main`. Antes de empezar, comprobar que no hay cambios sin commitear de otro tema.
 - **Prohibido hacer commits y abrir PRs**: solo se gestionan las ramas. El usuario hace commit, PR y merge.
 - Al cerrar un trabajo, dar al usuario el título del commit: una sola línea, en inglés, Conventional Commits (`feat(scope): ...`).
 
@@ -69,6 +69,8 @@ La imagen de referencia solo inspira la estructura. No copiar colores, imágenes
 ## Contenido
 - Contacto: solo enlaces (email y redes); sin formularios ni backend.
 - Proyectos: lista + detalle `/:lang/projects/:slug`. Datos tipados en `src/app/data/`, textos en i18n. Detalle breve y verificable (resumen, problema, rol, 3–4 highlights, stack, enlaces); sin métricas ni logros inventados ni exageraciones.
+- Portadas (`cover`, componente `app-project-cover`): `browser` para webs (captura 16:10 en `<imagen>-800.webp` y `-1600.webp`), `phones` para apps (3 pantallas) y `flow` para proyectos sin interfaz. Archivos en `public/images/projects/<proyecto>/`; `logo` cuadrado opcional.
+- Apps móviles: `appDemo` muestra el recorrido en video (`demo.mp4` + `demo-poster.webp`, sin sonido, se descarga solo al reproducir) y sus pantallas de 540x1170 sin marco (el marco lo pone `.phone`). Siempre con datos de ejemplo.
 
 ## Prerender (SSG)
 - El build pre-renderiza cada página de cada idioma como HTML real (`dist/.../es/about/index.html`), para que GitHub Pages responda 200 y los buscadores vean el contenido. Config: `src/app/app.routes.server.ts`, `app.config.server.ts`, `main.server.ts`.
@@ -87,4 +89,4 @@ La imagen de referencia solo inspira la estructura. No copiar colores, imágenes
 - Presupuestos de build de `angular.json` deben pasar; no subir el límite sin motivo.
 
 ## Git
-- Ramas: `main` (estable, despliega), `develop` (integración), ramas de tema desde `develop`. El usuario hace los commits (Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`) y los PRs.
+- Ramas: `main` (estable, despliega) y ramas de tema desde `main`; no hay `develop`. Al integrarse un PR se borra su rama. El usuario hace los commits (Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`) y los PRs.

@@ -7,10 +7,12 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { findProject } from '../../data/projects';
 import { ExternalLink } from '../../shared/directives/external-link';
 import { Icon } from '../../shared/ui/icon/icon';
+import { ProjectCover } from '../../shared/ui/project-cover/project-cover';
+import { AppDemo } from './app-demo/app-demo';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink, TranslocoPipe, Icon, ExternalLink],
+  imports: [RouterLink, TranslocoPipe, Icon, ExternalLink, ProjectCover, AppDemo],
   templateUrl: './project-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -23,4 +25,5 @@ export class ProjectDetail {
   /** The route guard guarantees the slug exists. */
   protected readonly project = computed(() => findProject(this.slug()));
   protected readonly base = computed(() => `projects.items.${this.project()?.key}`);
+  protected readonly coverSizes = '(min-width: 56rem) 48rem, 92vw';
 }

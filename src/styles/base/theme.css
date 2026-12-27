@@ -137,6 +137,8 @@
 
   --color-on-fill: oklch(1 0 0); /* text over brand fills */
   --color-logo-bg: oklch(1 0 0); /* light chip behind brand logos, in both themes */
+  --color-device: oklch(0.21 0.01 262); /* phone frame around app screens, in both themes */
+  --color-device-edge: oklch(0.36 0.015 262);
   --color-focus: var(--secondary-600);
   --color-overlay: oklch(0.2 0.012 260 / 0.4);
 
