@@ -1,5 +1,8 @@
 @if (project(); as project) {
-  <article class="section container container-md stack stack-lg" aria-labelledby="project-title">
+  <article
+    class="section container container-md text-fill stack stack-lg"
+    aria-labelledby="project-title"
+  >
     <a class="back-link" [routerLink]="['/', lang(), 'projects']">
       <app-icon name="arrow-left" />
       {{ 'projects.back' | transloco }}
@@ -7,10 +10,15 @@
 
     <header class="stack">
       <p class="project-meta">
-        <span>{{ project.year }}</span>
-        <span class="tag tag-primary">{{ 'projects.status.' + project.status | transloco }}</span>
+        <span class="tag tag-primary">{{ 'projects.kind.' + project.kind | transloco }}</span>
+        <span>{{ project.year }} · {{ 'projects.status.' + project.status | transloco }}</span>
       </p>
-      <h1 id="project-title" class="heading-1">{{ base() + '.title' | transloco }}</h1>
+      <div class="project-heading project-heading-lg">
+        @if (project.logo) {
+          <img class="project-logo" [src]="project.logo" width="56" height="56" alt="" />
+        }
+        <h1 id="project-title" class="heading-1">{{ base() + '.title' | transloco }}</h1>
+      </div>
       <p class="lead">{{ base() + '.summary' | transloco }}</p>
       @if (project.links.repo || project.links.demo) {
         <div class="cluster">
@@ -35,6 +43,17 @@
         </div>
       }
     </header>
+
+    @if (project.appDemo; as demo) {
+      <app-app-demo [demo]="demo" [base]="base()" />
+    } @else {
+      <app-project-cover
+        class="cover-framed"
+        [project]="project"
+        [sizes]="coverSizes"
+        [priority]="true"
+      />
+    }
 
     <section class="stack stack-sm" aria-labelledby="project-problem">
       <h2 id="project-problem" class="heading-4">{{ 'projects.sections.problem' | transloco }}</h2>

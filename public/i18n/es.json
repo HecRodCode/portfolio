@@ -152,11 +152,17 @@
   "projects": {
     "title": "Proyectos",
     "intro": "Proyectos personales, en equipo y para clientes. Cada uno cuenta qué problema resuelve, qué hice y hasta dónde llega.",
+    "kind": {
+      "web": "Web",
+      "mobile": "App móvil",
+      "data": "Datos"
+    },
     "status": {
       "done": "Terminado",
       "wip": "En progreso"
     },
     "stackLabel": "Tecnologías usadas",
+    "moreStack": "y {{count}} tecnologías más",
     "viewDetail": "Ver detalle",
     "back": "Todos los proyectos",
     "links": {
@@ -170,10 +176,70 @@
       "stack": "Stack",
       "scope": "Alcance"
     },
+    "demo": {
+      "title": "Demo",
+      "play": "Ver el recorrido de la app",
+      "video": "Recorrido por la app, en video",
+      "note": "Video de 24 segundos, sin sonido. La app está en español y los datos son de ejemplo.",
+      "screens": "Pantallas",
+      "screenAlt": "Pantalla «{{name}}» de la app"
+    },
     "items": {
+      "gymora": {
+        "title": "Gymora: rutinas y progreso en el gym",
+        "summary": "App Android que te dice qué entrenar cada día, te enseña a hacer cada ejercicio y te muestra con datos si estás avanzando.",
+        "coverAlt": "Tres pantallas de Gymora: la rutina de hoy, un entrenamiento y el progreso del peso",
+        "problem": "En el gym es fácil no saber qué toca ese día, con cuánto peso se hizo la última vez o si de verdad hay avance. La idea era resolver las tres cosas en una sola app, sin tener que estar pendiente del teléfono entre series.",
+        "role": "Proyecto personal, de principio a fin: el diseño de las pantallas, la app en Flutter y la base de datos, el login y las reglas de acceso en Supabase.",
+        "demo": {
+          "text": "Un entrenamiento completo: abrir la rutina del día, marcar ejercicios con un toque, subir el peso, terminar y revisar el calendario, el progreso y la guía de un ejercicio.",
+          "screens": {
+            "today": {
+              "title": "Hoy",
+              "text": "La rutina que te toca"
+            },
+            "workout": {
+              "title": "Entrenamiento",
+              "text": "Se marca con un toque"
+            },
+            "exercise": {
+              "title": "Ejercicios",
+              "text": "Cómo se hace, con imágenes"
+            },
+            "warm-up": {
+              "title": "Calentamiento",
+              "text": "Según los músculos del día"
+            },
+            "calendar": {
+              "title": "Calendario",
+              "text": "Lo cumplido y lo planeado"
+            },
+            "weight": {
+              "title": "Peso",
+              "text": "Tu promedio de cada semana"
+            },
+            "training": {
+              "title": "Entrenos",
+              "text": "Días de gym y peso levantado"
+            },
+            "photos": {
+              "title": "Fotos",
+              "text": "La misma pose cada mes"
+            }
+          }
+        },
+        "highlights": {
+          "offline": "Funciona sin internet: todo se guarda primero en el teléfono con Drift (SQLite) y se sincroniza con Supabase cuando hay conexión.",
+          "progress": "Sugiere subir de peso al completar las series y repeticiones varias veces seguidas con el mismo peso; el salto depende del equipo.",
+          "photos": "Fotos de progreso con silueta guía, temporizador y sonido para repetir la pose, guardadas en un bucket privado y fuera de la galería.",
+          "security": "Row Level Security en todas las tablas y en las fotos, con pruebas de acceso; login con Google o con un código al correo."
+        },
+        "scope": "Es la primera versión, solo para Android. No está en Google Play: el código es abierto (licencia MIT) y cada persona la instala con su propio proyecto de Supabase."
+      },
       "odontogamma": {
         "title": "Sitio web de Odontogamma Oriente",
         "summary": "El sitio de una clínica odontológica del Oriente antioqueño, en español e inglés, con valoración virtual, asistente de chat y despliegue automatizado.",
+        "coverAlt": "Página de inicio de Odontogamma Oriente en un navegador",
         "problem": "La clínica atiende pacientes de la región y también a personas que viajan desde otros países para su tratamiento. Necesitaba un sitio rápido, bien posicionado en español e inglés, y una forma de recibir solicitudes de valoración con fotos antes de la primera cita.",
         "role": "Trabajo en equipo en MGLabs. Me sumé en octubre de 2026 y desde entonces he hecho la mayor parte de los cambios: internacionalización, SEO, integración con Supabase, seguridad y despliegue.",
         "highlights": {
@@ -187,6 +253,7 @@
       "lakehouse": {
         "title": "Lakehouse E2E en AWS",
         "summary": "Un lakehouse de punta a punta en AWS que lleva 42 millones de eventos de e-commerce desde un CSV hasta un modelo en estrella listo para análisis.",
+        "coverAlt": "Capas del lakehouse: Landing, Bronze, Silver y Gold",
         "problem": "El dataset público de REES46 trae los eventos de una tienda en línea sin identificador de evento, con duplicados exactos, precios en 0, sesiones nulas y casi un tercio de las categorías vacías. Antes de analizarlo había que decidir qué limpiar, qué conservar y cómo demostrar que no se perdían datos por el camino.",
         "role": "Proyecto personal, de principio a fin: diseñé la arquitectura, escribí la infraestructura y los jobs de Spark, definí las reglas de limpieza y construí el modelo analítico.",
         "highlights": {
@@ -200,6 +267,7 @@
       "kairo": {
         "title": "Kairo: rutas de aprendizaje con IA",
         "summary": "Plataforma que convierte los datos académicos y el diagnóstico de habilidades blandas de cada estudiante de Riwi en un plan de estudio personalizado de 20 días.",
+        "coverAlt": "Página de inicio de Kairo en un navegador",
         "problem": "El bootcamp de Riwi avanza rápido y no todos los estudiantes llevan el mismo ritmo. Los líderes de equipo necesitaban detectar a tiempo a quienes estaban en riesgo, y los estudiantes, un plan de refuerzo ajustado a su avance.",
         "role": "Proyecto integrador en un equipo de cinco personas. Fui líder de backend y responsable de la documentación: trabajé en la API de Node.js, en el microservicio de IA en Python y en parte del frontend.",
         "highlights": {

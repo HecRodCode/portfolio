@@ -36,6 +36,11 @@ p {
   text-wrap: pretty;
 }
 
+/* Text as wide as the images and lists around it, where a narrow container already limits the line length */
+.text-fill p {
+  max-width: none;
+}
+
 small {
   font-size: var(--text-sm);
 }

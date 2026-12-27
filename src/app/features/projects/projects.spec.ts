@@ -15,7 +15,7 @@ describe('Projects', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('lists every project with its stack and a link to its detail page', async () => {
+  it('lists every project with its cover, main stack and a link to its detail page', async () => {
     const root = await render();
     const cards = [...root.querySelectorAll('.project-card')];
 
@@ -24,7 +24,13 @@ describe('Projects', () => {
     cards.forEach((card, i) => {
       const link = card.querySelector<HTMLAnchorElement>('.project-card-link');
       expect(link?.getAttribute('href')).toContain(`/projects/${PROJECTS[i].slug}`);
-      expect(card.querySelectorAll('.tag:not(.tag-primary)').length).toBe(PROJECTS[i].stack.length);
+      expect(card.querySelector('.cover')?.getAttribute('aria-label')).toBe(
+        `projects.items.${PROJECTS[i].key}.coverAlt`,
+      );
+      const shown = card.querySelectorAll('.tag:not(.tag-primary)').length;
+      expect(shown).toBe(Math.min(PROJECTS[i].stack.length, 4));
+      const more = PROJECTS[i].stack.length - shown;
+      expect(card.textContent?.includes(`+${more}`)).toBe(more > 0);
     });
   });
 });

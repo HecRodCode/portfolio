@@ -152,11 +152,17 @@
   "projects": {
     "title": "Projects",
     "intro": "Personal, team and client projects. Each one explains the problem it solves, what I did and how far it goes.",
+    "kind": {
+      "web": "Web",
+      "mobile": "Mobile app",
+      "data": "Data"
+    },
     "status": {
       "done": "Completed",
       "wip": "In progress"
     },
     "stackLabel": "Technologies used",
+    "moreStack": "and {{count}} more technologies",
     "viewDetail": "View details",
     "back": "All projects",
     "links": {
@@ -170,10 +176,70 @@
       "stack": "Stack",
       "scope": "Scope"
     },
+    "demo": {
+      "title": "Demo",
+      "play": "Watch the app walkthrough",
+      "video": "App walkthrough video",
+      "note": "24-second video, no sound. The app is in Spanish and the data is sample data.",
+      "screens": "Screens",
+      "screenAlt": "“{{name}}” screen of the app"
+    },
     "items": {
+      "gymora": {
+        "title": "Gymora: gym routines and progress",
+        "summary": "An Android app that tells you what to train each day, teaches you how to do each exercise and shows you with data whether you are improving.",
+        "coverAlt": "Three Gymora screens: today’s routine, a workout and body weight progress",
+        "problem": "At the gym it is easy not to know what you should train that day, how much weight you used last time or whether you are really improving. The idea was to solve all three in a single app, without having to keep an eye on the phone between sets.",
+        "role": "Personal project, end to end: the screen design, the Flutter app, and the database, login and access rules in Supabase.",
+        "demo": {
+          "text": "A complete workout: open today’s routine, check off exercises with one tap, increase the weight, finish, and look at the calendar, the progress and the guide for an exercise.",
+          "screens": {
+            "today": {
+              "title": "Today",
+              "text": "The routine you should do"
+            },
+            "workout": {
+              "title": "Workout",
+              "text": "Checked off with one tap"
+            },
+            "exercise": {
+              "title": "Exercises",
+              "text": "How to do them, with pictures"
+            },
+            "warm-up": {
+              "title": "Warm-up",
+              "text": "Based on the day’s muscles"
+            },
+            "calendar": {
+              "title": "Calendar",
+              "text": "What is done and planned"
+            },
+            "weight": {
+              "title": "Weight",
+              "text": "Your average for each week"
+            },
+            "training": {
+              "title": "Training",
+              "text": "Gym days and weight lifted"
+            },
+            "photos": {
+              "title": "Photos",
+              "text": "The same pose every month"
+            }
+          }
+        },
+        "highlights": {
+          "offline": "Works offline: everything is saved on the phone first with Drift (SQLite) and synced with Supabase when there is a connection.",
+          "progress": "Suggests more weight after completing the sets and reps several times in a row with the same weight; the step depends on the equipment.",
+          "photos": "Progress photos with a guide silhouette, timer and sound to repeat the pose, stored in a private bucket and kept out of the gallery.",
+          "security": "Row Level Security on every table and on the photos, with access tests; login with Google or with a code sent by email."
+        },
+        "scope": "This is the first version, for Android only. It is not on Google Play: the code is open source (MIT license) and each person installs it with their own Supabase project."
+      },
       "odontogamma": {
         "title": "Odontogamma Oriente website",
         "summary": "The website of a dental clinic in eastern Antioquia, Colombia, in Spanish and English, with a virtual assessment form, a chat assistant and automated deployment.",
+        "coverAlt": "Odontogamma Oriente home page in a browser",
         "problem": "The clinic treats local patients and also people who travel from other countries for their treatment. It needed a fast site that ranks well in Spanish and English, and a way to receive assessment requests with photos before the first appointment.",
         "role": "Team work at MGLabs. I joined in October 2026 and have made most of the changes since then: internationalization, SEO, the Supabase integration, security and deployment.",
         "highlights": {
@@ -187,6 +253,7 @@
       "lakehouse": {
         "title": "End-to-end lakehouse on AWS",
         "summary": "An end-to-end lakehouse on AWS that takes 42 million e-commerce events from a CSV file to an analysis-ready star schema.",
+        "coverAlt": "Lakehouse layers: Landing, Bronze, Silver and Gold",
         "problem": "The public REES46 dataset holds an online store's events with no event ID, exact duplicates, zero prices, null sessions and almost a third of the categories missing. Before analyzing it, I had to decide what to clean, what to keep and how to prove no data was lost along the way.",
         "role": "Personal project, start to finish: I designed the architecture, wrote the infrastructure and the Spark jobs, defined the cleaning rules and built the analytical model.",
         "highlights": {
@@ -200,6 +267,7 @@
       "kairo": {
         "title": "Kairo: AI-powered learning paths",
         "summary": "A platform that turns each Riwi student's academic data and soft skills assessment into a personalized 20-day study plan.",
+        "coverAlt": "Kairo home page in a browser",
         "problem": "Riwi's bootcamp moves fast and not every student keeps the same pace. Team leaders needed to spot at-risk students early, and students needed a study plan adjusted to their progress.",
         "role": "Capstone project in a team of five. I was the backend lead and owned the documentation: I worked on the Node.js API, the Python AI microservice and part of the frontend.",
         "highlights": {
@@ -225,7 +293,7 @@
     "location": "Medellín, Colombia · UTC−5"
   },
   "cv": {
-    "download": "Download CV (in Spanish)"
+    "download": "CV (in Spanish)"
   },
   "palette": {
     "label": "Color palette",
