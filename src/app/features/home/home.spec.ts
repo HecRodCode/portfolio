@@ -15,7 +15,9 @@ describe('Home', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.querySelector('h1')?.textContent).toContain(SITE.name);
-    const hrefs = [...root.querySelectorAll('.cluster > a.btn')].map((a) => a.getAttribute('href'));
+    const hrefs = [...root.querySelectorAll('.hero-actions > a.btn')].map((a) =>
+      a.getAttribute('href'),
+    );
     expect(hrefs).toEqual(['/es/about', '/es/projects', '/es/contact', SITE.cv]);
     expect(root.querySelector('img')?.getAttribute('alt')).toBeTruthy();
 

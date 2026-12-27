@@ -7,7 +7,26 @@
 }
 
 .hero-content {
+  container-type: inline-size;
   max-width: 40rem;
+}
+
+/* Main links: a single line when they fit, otherwise two even rows. All as tall as the tallest. */
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3) var(--space-2);
+}
+
+/* The side padding is the minimum: in a single line the buttons share the free space */
+.hero-actions .btn {
+  padding: var(--space-4) var(--space-3);
+}
+
+@container (min-width: 33rem) {
+  .hero-actions {
+    grid-template-columns: repeat(4, auto);
+  }
 }
 
 /* Portrait: rounded photo over two offset color blocks taken from the active palette */
